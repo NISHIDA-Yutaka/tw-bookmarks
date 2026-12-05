@@ -599,6 +599,7 @@ test('一覧の画像は大きく開くためのリンクになる', () => {
     const list = listPage('/tw', { posts: lib.posts, total: 1, q: '', noteOnly: false, back: '/tw/', page: 1, pages: 1, lib });
     assert.equal(list.match(/<a class="zoom" href="\/tw\/m\/\d+\/\d\.jpg"/g).length, 2);
     assert.ok(list.includes('alt="&lt;b&gt;"'));
+    assert.equal(postPage('/tw', lib.get(id), lib).match(/<a class="zoom" href=/g).length, 2);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
